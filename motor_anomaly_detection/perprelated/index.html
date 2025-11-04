@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor Current Anomaly Detection System - Presentation</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: var(--color-gray-300);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: var(--color-text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            padding: 60px 80px;
+            min-height: 600px;
+            background: white;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-title {
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .slide-title h1 {
+            font-size: 48px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .slide-title h2 {
+            font-size: 28px;
+            color: var(--color-teal-500);
+            font-weight: 400;
+        }
+
+        .slide-title .meta {
+            margin-top: 60px;
+            font-size: 18px;
+            color: var(--color-slate-500);
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #1e3c72;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--color-teal-500);
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 22px;
+            color: var(--color-teal-600);
+            margin: 20px 0 15px 0;
+        }
+
+        .content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .bullet-list li {
+            padding: 15px 0 15px 40px;
+            position: relative;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .bullet-list li:before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--color-teal-500);
+            font-size: 14px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            margin: 20px 0;
+            border-left: 4px solid var(--color-teal-500);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 25px;
+            border-radius: var(--radius-base);
+            text-align: center;
+            border: 2px solid var(--color-teal-500);
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-teal-600);
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .flow-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .flow-step {
+            flex: 1;
+            background: linear-gradient(135deg, var(--color-teal-500) 0%, var(--color-teal-600) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius-base);
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: var(--color-teal-500);
+            margin: 0 10px;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .tech-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: var(--radius-base);
+            text-align: center;
+            border: 1px solid #ddd;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #f5f5f5;
+            border-top: 2px solid #ddd;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-teal-500) 0%, var(--color-teal-600) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--color-teal-600) 0%, var(--color-teal-700) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            flex: 1;
+            margin: 0 30px;
+            text-align: center;
+            font-size: 16px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin: -60px -80px 40px -80px;
+        }
+
+        .section-header h1 {
+            color: white;
+            border: none;
+            margin: 0;
+            font-size: 42px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+
+        .column-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--radius-base);
+            border-left: 4px solid var(--color-teal-500);
+        }
+
+        .waveform-visual {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 30px;
+            border-radius: var(--radius-base);
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid #4caf50;
+        }
+
+        .anomaly-visual {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            padding: 30px;
+            border-radius: var(--radius-base);
+            text-align: center;
+            margin: 20px 0;
+            border: 2px solid #f44336;
+        }
+
+        .pipeline-visual {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--color-teal-500);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        .formula-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: var(--radius-base);
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active" data-slide="1">
+            <div class="slide-title">
+                <h1>Motor Current Anomaly Detection System</h1>
+                <h2>Detecting Faults in Automotive Lifting Mechanisms</h2>
+                <div class="meta">
+                    <p>A Comprehensive Guide for Technical Researchers</p>
+                    <p style="margin-top: 20px; font-size: 16px;">From Zero to Hero in 30 Slides</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem Overview -->
+        <div class="slide" data-slide="2">
+            <h1>Problem Overview</h1>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>Why Motor Failure Detection Matters</h3>
+                    <p>Automotive lifting mechanisms are critical components in manufacturing and assembly lines. Unexpected motor failures can lead to production halts, safety hazards, and costly repairs.</p>
+                </div>
+                
+                <ul class="bullet-list">
+                    <li><strong>Single Machine Operation:</strong> One lifting mechanism handling multiple car builds</li>
+                    <li><strong>Variable Workload:</strong> Different car configurations with varying weights and attributes</li>
+                    <li><strong>Continuous Operation:</strong> 24/7 operation with minimal downtime tolerance</li>
+                    <li><strong>Safety Critical:</strong> Failures can lead to accidents and equipment damage</li>
+                </ul>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%); border-left-color: #ffc107;">
+                    <strong>The Challenge:</strong> Detect anomalies early before catastrophic failures occur, using only motor current signals.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Business Impact -->
+        <div class="slide" data-slide="3">
+            <h1>Business Impact</h1>
+            <div class="content">
+                <h3>Consequences of Motor Failures</h3>
+                
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="number">$50K+</div>
+                        <div class="label">Average Cost per Unplanned Downtime Event</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">4-8 hrs</div>
+                        <div class="label">Typical Production Loss per Failure</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">30%</div>
+                        <div class="label">Reduction in Equipment Lifespan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">High</div>
+                        <div class="label">Safety Risk to Personnel</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Benefits of Predictive Maintenance</h3>
+                    <ul class="bullet-list">
+                        <li>Prevent unexpected failures through early detection</li>
+                        <li>Schedule maintenance during planned downtime</li>
+                        <li>Extend equipment lifespan by 20-40%</li>
+                        <li>Improve worker safety and operational efficiency</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Current Data-Driven Approach -->
+        <div class="slide" data-slide="4">
+            <h1>Current Data-Driven Approach</h1>
+            <div class="content">
+                <h3>Motor Current Signature Analysis (MCSA)</h3>
+                
+                <div class="highlight-box">
+                    <p><strong>Core Principle:</strong> Motor current patterns reveal the health state of mechanical components. Anomalies in current signatures indicate developing faults.</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>What We Monitor</h3>
+                        <ul class="bullet-list">
+                            <li>Current amplitude variations</li>
+                            <li>Pattern changes over time</li>
+                            <li>Frequency characteristics</li>
+                            <li>Idle vs. active state transitions</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>What We Detect</h3>
+                        <ul class="bullet-list">
+                            <li>Mechanical wear and degradation</li>
+                            <li>Bearing failures</li>
+                            <li>Load imbalances</li>
+                            <li>Unusual operating patterns</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+                    <strong>Key Insight:</strong> Current = 0 typically indicates idle state. Non-zero current with pattern changes suggests anomalous behavior.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Project Goals & Deliverables -->
+        <div class="slide" data-slide="5">
+            <h1>Project Goals &amp; Deliverables</h1>
+            <div class="content">
+                <h3>Primary Objectives</h3>
+                
+                <ul class="bullet-list">
+                    <li><strong>Automated Anomaly Detection:</strong> Identify cycles with abnormal motor behavior</li>
+                    <li><strong>High Accuracy:</strong> Minimize false positives while catching real anomalies</li>
+                    <li><strong>Scalable Solution:</strong> Handle 70K+ cycles efficiently on-premise</li>
+                    <li><strong>Actionable Output:</strong> Clear OK/NG status for each cycle</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>Final Deliverables</h3>
+                    <ul class="bullet-list">
+                        <li>Trained anomaly detection model</li>
+                        <li>Output CSV with cycle-level predictions (OK/NG status)</li>
+                        <li>Step-by-step implementation guide</li>
+                        <li>Performance metrics and validation results</li>
+                        <li>Documentation for future deployment</li>
+                    </ul>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="number">57,778</div>
+                        <div class="label">Training Cycles</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">14,334</div>
+                        <div class="label">Test Cycles (Unseen)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Section 2 Header -->
+        <div class="slide" data-slide="6">
+            <div class="section-header">
+                <h1>SECTION 2: Understanding the Data</h1>
+                <p style="margin-top: 20px; font-size: 20px;">Before building models, we must understand what we're working with</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>In This Section</h3>
+                    <ul class="bullet-list">
+                        <li>Data overview and structure</li>
+                        <li>Key characteristics and challenges</li>
+                        <li>Data quality issues</li>
+                        <li>Visual examples of healthy vs. anomalous cycles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Data Overview -->
+        <div class="slide" data-slide="7">
+            <h1>Data Overview</h1>
+            <div class="content">
+                <h3>Dataset Characteristics</h3>
+                
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="number">2 Months</div>
+                        <div class="label">Data Collection Period</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">72,112</div>
+                        <div class="label">Total Cycles Collected</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">0 - 58.43A</div>
+                        <div class="label">Current Range</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">1 Machine</div>
+                        <div class="label">Single Lifting Mechanism</div>
+                    </div>
+                </div>
+
+                <h3>Train-Test Split</h3>
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Training Set</h3>
+                        <p><strong>57,778 cycles (80%)</strong></p>
+                        <p>Used to learn healthy patterns and build baseline</p>
+                    </div>
+                    <div class="column-box">
+                        <h3>Test Set</h3>
+                        <p><strong>14,334 cycles (20%)</strong></p>
+                        <p>Unseen data for validation and performance evaluation</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Important:</strong> Test data remains completely unseen during training to ensure unbiased performance evaluation.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Data Structure -->
+        <div class="slide" data-slide="8">
+            <h1>Data Structure</h1>
+            <div class="content">
+                <h3>Core Data Schema</h3>
+                
+                <div class="tech-stack">
+                    <div class="tech-item">datetime</div>
+                    <div class="tech-item">current</div>
+                    <div class="tech-item">primary_key_col</div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Column: datetime</h3>
+                        <p><strong>Type:</strong> Timestamp</p>
+                        <p><strong>Purpose:</strong> Records exact time of measurement</p>
+                        <p><strong>Sampling:</strong> Irregular intervals (real-world data)</p>
+                    </div>
+                    <div class="column-box">
+                        <h3>Column: current</h3>
+                        <p><strong>Type:</strong> Float (Amperes)</p>
+                        <p><strong>Range:</strong> 0.0 to 58.43A</p>
+                        <p><strong>Meaning:</strong> Motor current draw at that instant</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Column: primary_key_col (Cycle Identifier)</h3>
+                    <p><strong>Critical Column:</strong> Groups individual measurements into complete operational cycles</p>
+                    <p>Each unique value represents one complete lift-and-lower cycle</p>
+                    <p>All rows with the same primary_key_col belong to the same cycle</p>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Example:</strong><br>
+                    primary_key_col = "CYCLE_00001" → All measurements for first cycle<br>
+                    primary_key_col = "CYCLE_00002" → All measurements for second cycle
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Data Characteristics -->
+        <div class="slide" data-slide="9">
+            <h1>Data Characteristics</h1>
+            <div class="content">
+                <h3>Key Features of Our Dataset</h3>
+
+                <ul class="bullet-list">
+                    <li><strong>Irregular Sampling:</strong> Time intervals between measurements vary (not perfectly regular)</li>
+                    <li><strong>Idle States:</strong> Current = 0 indicates motor is idle (not lifting)</li>
+                    <li><strong>Variable Cycle Length:</strong> Different car builds → different cycle durations</li>
+                    <li><strong>Load Variations:</strong> Current amplitude varies based on weight being lifted</li>
+                </ul>
+
+                <div class="two-column">
+                    <div class="waveform-visual">
+                        <h3>Healthy Cycle Pattern</h3>
+                        <p style="margin-top: 15px;">• Smooth current transitions<br>• Consistent peak amplitudes<br>• Regular idle periods<br>• Predictable load/unload pattern</p>
+                    </div>
+                    <div class="anomaly-visual">
+                        <h3>Anomalous Cycle Pattern</h3>
+                        <p style="margin-top: 15px;">• Erratic current spikes<br>• Unusual peak values<br>• Unexpected current during idle<br>• Irregular transitions</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Detection Strategy:</strong> Current exceeding certain limits OR significant pattern changes compared to baseline indicate anomalies.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Data Quality Issues -->
+        <div class="slide" data-slide="10">
+            <h1>Data Quality Issues</h1>
+            <div class="content">
+                <h3>Common Challenges in Real-World Data</h3>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>🔴 Issues Found</h3>
+                        <ul class="bullet-list">
+                            <li>Sensor noise and fluctuations</li>
+                            <li>Outlier spikes (electrical interference)</li>
+                            <li>Initial startup anomalies</li>
+                            <li>Occasional missing timestamps</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>✅ Solutions Applied</h3>
+                        <ul class="bullet-list">
+                            <li>Signal filtering (Savitzky-Golay)</li>
+                            <li>IQR-based outlier detection</li>
+                            <li>Anomalous cycle removal from training</li>
+                            <li>Interpolation for missing data</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Critical Preprocessing Decision</h3>
+                    <p><strong>Training Data:</strong> Remove anomalous cycles to establish clean baseline</p>
+                    <p><strong>Test Data:</strong> Keep all cycles (anomalies included) to validate detection performance</p>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%); border-left-color: #ffc107;">
+                    <strong>Why This Matters:</strong> Clean training data = better baseline. Including anomalies in training would confuse the model about what "normal" looks like.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Section 3 Header -->
+        <div class="slide" data-slide="11">
+            <div class="section-header">
+                <h1>SECTION 3: The 5-Step Methodology</h1>
+                <p style="margin-top: 20px; font-size: 20px;">A systematic approach from raw data to predictions</p>
+            </div>
+            <div class="content">
+                <div class="flow-diagram">
+                    <div class="flow-step">1. Data Cleaning</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">2. Baseline Pattern</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">3. Training Data</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">4. Model Training</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">5. Testing</div>
+                </div>
+
+                <div class="highlight-box">
+                    <p>Each step builds on the previous one, transforming raw sensor data into actionable insights. The following slides detail each step.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Step 1 - Outlier Detection -->
+        <div class="slide" data-slide="12">
+            <h1><span class="step-number">1</span>Data Cleaning: Outlier Detection</h1>
+            <div class="content">
+                <h3>IQR (Interquartile Range) Method</h3>
+
+                <div class="formula-box">
+                    IQR = Q3 - Q1<br>
+                    Lower Bound = Q1 - 1.5 × IQR<br>
+                    Upper Bound = Q3 + 1.5 × IQR<br>
+                    <br>
+                    <strong>Outliers:</strong> Values outside [Lower Bound, Upper Bound]
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Why Remove Outliers?</h3>
+                        <ul class="bullet-list">
+                            <li>Electrical interference spikes</li>
+                            <li>Sensor malfunctions</li>
+                            <li>Data transmission errors</li>
+                            <li>Not true motor behavior</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>What We Keep</h3>
+                        <ul class="bullet-list">
+                            <li>Valid operational ranges</li>
+                            <li>True motor current patterns</li>
+                            <li>Legitimate high-load periods</li>
+                            <li>Actual mechanical behavior</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Implementation:</strong> Applied per-cycle to respect individual operating characteristics. Each cycle has its own IQR boundaries.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Step 1 - Signal Filtering -->
+        <div class="slide" data-slide="13">
+            <h1><span class="step-number">1</span>Data Cleaning: Signal Filtering</h1>
+            <div class="content">
+                <h3>Savitzky-Golay Filter</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Purpose:</strong> Smooth out high-frequency noise while preserving the underlying signal shape and important features.</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Before Filtering</h3>
+                        <ul class="bullet-list">
+                            <li>Noisy, jagged signal</li>
+                            <li>Random fluctuations</li>
+                            <li>Hard to identify patterns</li>
+                            <li>False anomaly triggers</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>After Filtering</h3>
+                        <ul class="bullet-list">
+                            <li>Smooth, clean signal</li>
+                            <li>Clear pattern visibility</li>
+                            <li>True trends preserved</li>
+                            <li>Better feature extraction</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Python Implementation:</strong><br>
+                    from scipy.signal import savgol_filter<br>
+                    smoothed = savgol_filter(current_data, window_length=11, polyorder=3)
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Key Parameters:</strong> Window length controls smoothing intensity; polynomial order preserves peak shapes.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Step 1 - Missing Data -->
+        <div class="slide" data-slide="14">
+            <h1><span class="step-number">1</span>Data Cleaning: Handling Missing Data</h1>
+            <div class="content">
+                <h3>Interpolation Strategies</h3>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Linear Interpolation</h3>
+                        <p>For small gaps in time series</p>
+                        <ul class="bullet-list">
+                            <li>Connect adjacent points linearly</li>
+                            <li>Fast and simple</li>
+                            <li>Good for short gaps</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>Forward/Backward Fill</h3>
+                        <p>For irregular timestamps</p>
+                        <ul class="bullet-list">
+                            <li>Carry last valid value forward</li>
+                            <li>Use next valid value backward</li>
+                            <li>Preserves actual measurements</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Python Implementation:</strong><br>
+                    # Linear interpolation<br>
+                    df['current'].interpolate(method='linear', inplace=True)<br>
+                    <br>
+                    # Forward fill for remaining gaps<br>
+                    df['current'].fillna(method='ffill', inplace=True)
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Decision Rule:</strong> If more than 10% of a cycle's data is missing, exclude the entire cycle rather than interpolating extensively.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Step 2 - Feature Extraction -->
+        <div class="slide" data-slide="15">
+            <h1><span class="step-number">2</span>Baseline Pattern: Feature Extraction</h1>
+            <div class="content">
+                <h3>Converting Time Series to Features</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Goal:</strong> Transform variable-length time series into fixed-length feature vectors that capture cycle characteristics.</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Statistical Features</h3>
+                        <ul class="bullet-list">
+                            <li>Mean, Median, Std Dev</li>
+                            <li>Min, Max, Range</li>
+                            <li>Skewness, Kurtosis</li>
+                            <li>Percentiles (25th, 75th, 95th)</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>Temporal Features</h3>
+                        <ul class="bullet-list">
+                            <li>Cycle duration</li>
+                            <li>Zero-crossing count</li>
+                            <li>Peak count and positions</li>
+                            <li>Rise/fall time</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 25px;">Frequency Domain Features (FFT)</h3>
+                <div class="column-box">
+                    <ul class="bullet-list">
+                        <li>Dominant frequency components</li>
+                        <li>Spectral energy distribution</li>
+                        <li>Frequency peaks and harmonics</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Result:</strong> Each cycle → ~30-50 features capturing its unique signature
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Step 2 - Healthy Pattern Definition -->
+        <div class="slide" data-slide="16">
+            <h1><span class="step-number">2</span>Baseline Pattern: Defining "Healthy"</h1>
+            <div class="content">
+                <h3>Establishing the Normal Operating Baseline</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Concept:</strong> Most cycles in training data are healthy. We use statistical measures to define the "normal" range for each feature.</p>
+                </div>
+
+                <h3>Percentile-Based Approach</h3>
+                <div class="formula-box">
+                    For each feature:<br>
+                    • Calculate 5th percentile (P5) → Lower normal bound<br>
+                    • Calculate 95th percentile (P95) → Upper normal bound<br>
+                    • Healthy range = [P5, P95]<br>
+                    <br>
+                    <strong>Why 90% interval?</strong> Accommodates natural variation while flagging extreme cases
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Example: Mean Current</h3>
+                        <p>P5 = 5.2A (lower normal)</p>
+                        <p>P95 = 45.8A (upper normal)</p>
+                        <p>Healthy cycles: 5.2A - 45.8A</p>
+                    </div>
+                    <div class="column-box">
+                        <h3>Example: Peak Current</h3>
+                        <p>P5 = 35.1A (lower normal)</p>
+                        <p>P95 = 58.2A (upper normal)</p>
+                        <p>Healthy cycles: 35.1A - 58.2A</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Multi-Feature Baseline:</strong> A cycle is considered healthy if ALL features fall within their respective normal ranges.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Step 3 - Creating Training Data -->
+        <div class="slide" data-slide="17">
+            <h1><span class="step-number">3</span>Creating High-Quality Training Data</h1>
+            <div class="content">
+                <h3>Removing Anomalies from Training Set</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Critical Step:</strong> We must remove anomalous cycles from training data to establish a clean "healthy" pattern. If anomalies remain, the model learns they are normal.</p>
+                </div>
+
+                <div class="flow-diagram" style="flex-direction: column;">
+                    <div class="flow-step">1. Extract features from all training cycles (57,778)</div>
+                    <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                    <div class="flow-step">2. Apply baseline thresholds to identify outliers</div>
+                    <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                    <div class="flow-step">3. Remove cycles outside healthy range</div>
+                    <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                    <div class="flow-step">4. Final clean training dataset (estimated ~52,000 cycles)</div>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%); border-left-color: #ffc107;">
+                    <strong>Important:</strong> Test data keeps ALL cycles (anomalies included) because we want to validate the model's ability to detect them.
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="number">~90%</div>
+                        <div class="label">Expected Healthy Cycles</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">~10%</div>
+                        <div class="label">Removed Anomalies</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Step 4 - Why Ensemble Approach -->
+        <div class="slide" data-slide="18">
+            <h1><span class="step-number">4</span>Model Training: Ensemble Approach</h1>
+            <div class="content">
+                <h3>Combining Two Powerful Techniques</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Strategy:</strong> Use both Autoencoder (deep learning) and Isolation Forest (tree-based) for robust anomaly detection.</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>🧠 Autoencoder</h3>
+                        <p><strong>Type:</strong> Neural Network</p>
+                        <ul class="bullet-list">
+                            <li>Learns to compress and reconstruct data</li>
+                            <li>Poor reconstruction = anomaly</li>
+                            <li>Captures complex patterns</li>
+                            <li>Good for subtle deviations</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>🌲 Isolation Forest</h3>
+                        <p><strong>Type:</strong> Tree Ensemble</p>
+                        <ul class="bullet-list">
+                            <li>Isolates anomalies quickly</li>
+                            <li>Few splits needed = anomaly</li>
+                            <li>Efficient and interpretable</li>
+                            <li>Good for obvious outliers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Why Both?</h3>
+                    <p><strong>Complementary Strengths:</strong> Autoencoder catches pattern-based anomalies; Isolation Forest catches feature-based anomalies. Together they provide comprehensive coverage.</p>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Final Anomaly Score:</strong><br>
+                    anomaly_score = 0.6 × autoencoder_score + 0.4 × isolation_forest_score
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 19: Step 4 - How Models Learn -->
+        <div class="slide" data-slide="19">
+            <h1><span class="step-number">4</span>Model Training: Learning Process</h1>
+            <div class="content">
+                <h3>How Anomaly Detection Models Work</h3>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Autoencoder Architecture</h3>
+                        <div class="formula-box">
+                            Input (40 features)<br>
+                            ↓ Encoder<br>
+                            Compressed (10 features)<br>
+                            ↓ Decoder<br>
+                            Reconstructed (40 features)
+                        </div>
+                        <p><strong>Training:</strong> Minimize reconstruction error on healthy cycles</p>
+                        <p><strong>Detection:</strong> High reconstruction error indicates anomaly</p>
+                    </div>
+                    <div class="column-box">
+                        <h3>Isolation Forest Process</h3>
+                        <div class="formula-box">
+                            Build 100 random trees<br>
+                            ↓<br>
+                            For each cycle:<br>
+                            Count splits to isolate it<br>
+                            ↓<br>
+                            Few splits = outlier<br>
+                            Many splits = normal
+                        </div>
+                        <p><strong>Anomaly Score:</strong> Based on average path length across trees</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Training Configuration</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Autoencoder:</strong> 50 epochs, Adam optimizer, MSE loss, early stopping</li>
+                        <li><strong>Isolation Forest:</strong> 100 estimators, contamination=0.1, max_samples=256</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+                    <strong>Key Insight:</strong> Both models learn only from healthy cycles, making them sensitive to any deviation from normal patterns.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 20: Step 5 - Testing & Validation -->
+        <div class="slide" data-slide="20">
+            <h1><span class="step-number">5</span>Testing &amp; Validation</h1>
+            <div class="content">
+                <h3>Applying Model to Unseen Test Data</h3>
+
+                <div class="flow-diagram" style="flex-direction: column;">
+                    <div class="flow-step">1. Load test data (14,334 cycles)</div>
+                    <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                    <div class="flow-step">2. Apply same cleaning &amp; feature extraction</div>
+                    <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                    <div class="flow-step">3. Scale features using training scalers</div>
+                    <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                    <div class="flow-step">4. Get predictions from both models</div>
+                    <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                    <div class="flow-step">5. Combine scores &amp; assign OK/NG status</div>
+                </div>
+
+                <div class="two-column" style="margin-top: 25px;">
+                    <div class="column-box">
+                        <h3>Decision Threshold</h3>
+                        <p>If anomaly_score &gt; threshold:<br><strong>Status = "NG"</strong> (No Good)</p>
+                        <p>If anomaly_score ≤ threshold:<br><strong>Status = "OK"</strong></p>
+                    </div>
+                    <div class="column-box">
+                        <h3>Output Columns</h3>
+                        <ul class="bullet-list">
+                            <li>primary_key_col (Cycle ID)</li>
+                            <li>anomaly_score (0-1)</li>
+                            <li>status (OK or NG)</li>
+                            <li>confidence (optional)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Critical:</strong> Use exact same preprocessing pipeline on test data. Any deviation invalidates results.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 21: Section 4 Header -->
+        <div class="slide" data-slide="21">
+            <div class="section-header">
+                <h1>SECTION 4: Technical Implementation</h1>
+                <p style="margin-top: 20px; font-size: 20px;">Tools, architecture, and practical considerations</p>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <h3>In This Section</h3>
+                    <ul class="bullet-list">
+                        <li>Technology stack and libraries</li>
+                        <li>Data pipeline architecture</li>
+                        <li>Cycle identification and grouping</li>
+                        <li>Feature scaling and normalization</li>
+                        <li>Model persistence for deployment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 22: Technology Stack -->
+        <div class="slide" data-slide="22">
+            <h1>Technology Stack</h1>
+            <div class="content">
+                <h3>Python Libraries &amp; Tools</h3>
+
+                <div class="tech-stack">
+                    <div class="tech-item">Python 3.8+</div>
+                    <div class="tech-item">pandas</div>
+                    <div class="tech-item">numpy</div>
+                    <div class="tech-item">scikit-learn</div>
+                    <div class="tech-item">scipy</div>
+                    <div class="tech-item">matplotlib</div>
+                    <div class="tech-item">seaborn</div>
+                    <div class="tech-item">TensorFlow/Keras</div>
+                    <div class="tech-item">joblib</div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Core Libraries</h3>
+                        <ul class="bullet-list">
+                            <li><strong>pandas:</strong> Data manipulation and CSV I/O</li>
+                            <li><strong>numpy:</strong> Numerical computations</li>
+                            <li><strong>scikit-learn:</strong> Isolation Forest, scalers, metrics</li>
+                            <li><strong>TensorFlow:</strong> Autoencoder neural network</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>Supporting Libraries</h3>
+                        <ul class="bullet-list">
+                            <li><strong>scipy:</strong> Signal processing (Savitzky-Golay)</li>
+                            <li><strong>matplotlib/seaborn:</strong> Visualization</li>
+                            <li><strong>joblib:</strong> Model serialization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>System Requirements</h3>
+                    <p><strong>Hardware:</strong> HP Z620 Workstation (adequate for 70K+ cycles)</p>
+                    <p><strong>Environment:</strong> On-premise, no cloud dependencies</p>
+                    <p><strong>RAM:</strong> Minimum 8GB recommended for full dataset processing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23: Data Pipeline Architecture -->
+        <div class="slide" data-slide="23">
+            <h1>Data Pipeline Architecture</h1>
+            <div class="content">
+                <div class="pipeline-visual">
+                    <div class="flow-diagram" style="flex-direction: column;">
+                        <div class="flow-step">📁 Raw CSV Files (train.csv, test.csv)</div>
+                        <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                        <div class="flow-step">🧹 Data Cleaning Module</div>
+                        <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                        <div class="flow-step">🔢 Feature Engineering Module</div>
+                        <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                        <div class="flow-step">📊 Feature Scaling &amp; Normalization</div>
+                        <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                        <div class="flow-step">🤖 Model Training/Prediction</div>
+                        <div class="flow-arrow" style="transform: rotate(90deg); margin: 10px 0;">→</div>
+                        <div class="flow-step">📋 Output CSV (with OK/NG status)</div>
+                    </div>
+                </div>
+
+                <div class="two-column" style="margin-top: 30px;">
+                    <div class="column-box">
+                        <h3>Modular Design Benefits</h3>
+                        <ul class="bullet-list">
+                            <li>Easy to debug and maintain</li>
+                            <li>Reusable components</li>
+                            <li>Clear separation of concerns</li>
+                            <li>Testable individual modules</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>Pipeline Persistence</h3>
+                        <ul class="bullet-list">
+                            <li>Save fitted scalers</li>
+                            <li>Save trained models</li>
+                            <li>Save baseline thresholds</li>
+                            <li>Ensure reproducibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 24: Cycle Identification -->
+        <div class="slide" data-slide="24">
+            <h1>Cycle Identification &amp; Grouping</h1>
+            <div class="content">
+                <h3>Working with primary_key_col</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Core Concept:</strong> Each unique value in primary_key_col represents one complete operational cycle. All processing happens at the cycle level.</p>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Python Implementation:</strong><br>
+                    # Group data by cycle<br>
+                    grouped = df.groupby('primary_key_col')<br>
+                    <br>
+                    # Process each cycle<br>
+                    for cycle_id, cycle_data in grouped:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;# Extract features for this cycle<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;features = extract_features(cycle_data['current'])<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;# Assign anomaly score to entire cycle<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;status = predict_anomaly(features)
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Cycle-Level Operations</h3>
+                        <ul class="bullet-list">
+                            <li>Feature extraction per cycle</li>
+                            <li>Anomaly detection per cycle</li>
+                            <li>Status assignment per cycle</li>
+                            <li>All rows in cycle get same status</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>Output Format</h3>
+                        <ul class="bullet-list">
+                            <li>One row per cycle</li>
+                            <li>primary_key_col preserved</li>
+                            <li>Single status (OK/NG)</li>
+                            <li>Confidence score included</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Important:</strong> If any measurement in a cycle suggests anomaly, the entire cycle is marked NG.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 25: Feature Scaling -->
+        <div class="slide" data-slide="25">
+            <h1>Feature Scaling &amp; Normalization</h1>
+            <div class="content">
+                <h3>Why Scaling Matters</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Problem:</strong> Features have different scales (e.g., mean current: 0-50A, cycle duration: 0-300s). Models perform poorly with unscaled data.</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>StandardScaler</h3>
+                        <p><strong>Method:</strong> Z-score normalization</p>
+                        <div class="formula-box">
+                            scaled = (x - mean) / std_dev
+                        </div>
+                        <p><strong>Result:</strong> Mean=0, StdDev=1</p>
+                        <p><strong>Use for:</strong> Autoencoder input</p>
+                    </div>
+                    <div class="column-box">
+                        <h3>MinMaxScaler</h3>
+                        <p><strong>Method:</strong> Range scaling</p>
+                        <div class="formula-box">
+                            scaled = (x - min) / (max - min)
+                        </div>
+                        <p><strong>Result:</strong> Range [0, 1]</p>
+                        <p><strong>Use for:</strong> Bounded features</p>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Critical Implementation Rule:</strong><br>
+                    1. Fit scaler on TRAINING data only<br>
+                    2. Transform both training and test data with same fitted scaler<br>
+                    3. Never fit scaler on test data (causes data leakage)
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Model Persistence</h3>
+                    <p>Save fitted scaler using joblib for consistent preprocessing in deployment</p>
+                    <div class="formula-box">
+                        joblib.dump(scaler, 'scaler.pkl')<br>
+                        scaler = joblib.load('scaler.pkl')
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 26: Section 5 Header and Output Format -->
+        <div class="slide" data-slide="26">
+            <h1>Output Format &amp; Structure</h1>
+            <div class="content">
+                <h3>Final CSV Output Specification</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Deliverable:</strong> CSV file with one row per cycle, containing cycle ID, anomaly score, and status classification.</p>
+                </div>
+
+                <div class="formula-box">
+                    <strong>Output Columns:</strong><br>
+                    • primary_key_col: Unique cycle identifier<br>
+                    • anomaly_score: Float between 0 and 1 (higher = more anomalous)<br>
+                    • status: String ("OK" or "NG")<br>
+                    • confidence: Float (optional, model confidence level)
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Status Assignment Logic</h3>
+                        <div class="formula-box">
+                            if anomaly_score &gt; threshold:<br>
+                            &nbsp;&nbsp;status = "NG"<br>
+                            else:<br>
+                            &nbsp;&nbsp;status = "OK"
+                        </div>
+                        <p><strong>Default threshold:</strong> 0.5</p>
+                        <p><strong>Tunable:</strong> Adjust based on business needs</p>
+                    </div>
+                    <div class="column-box">
+                        <h3>Example Output Rows</h3>
+                        <div class="formula-box">
+                            CYCLE_001, 0.23, OK, 0.92<br>
+                            CYCLE_002, 0.78, NG, 0.85<br>
+                            CYCLE_003, 0.15, OK, 0.95<br>
+                            CYCLE_004, 0.91, NG, 0.89
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Actionable Output:</strong> Maintenance teams can directly use this CSV to identify problematic cycles and schedule interventions.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 27: Expected Results -->
+        <div class="slide" data-slide="27">
+            <h1>Expected Results &amp; Performance Metrics</h1>
+            <div class="content">
+                <h3>Evaluating Model Performance</h3>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="number">85-92%</div>
+                        <div class="label">Expected Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">80-88%</div>
+                        <div class="label">Precision (NG calls)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">75-85%</div>
+                        <div class="label">Recall (Anomaly Detection)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">0.82-0.90</div>
+                        <div class="label">F1-Score</div>
+                    </div>
+                </div>
+
+                <h3>Key Performance Indicators</h3>
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>✅ Success Indicators</h3>
+                        <ul class="bullet-list">
+                            <li>High precision: Few false alarms</li>
+                            <li>High recall: Catches real anomalies</li>
+                            <li>Balanced F1: Good overall performance</li>
+                            <li>Consistent across different loads</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>⚠️ Areas to Monitor</h3>
+                        <ul class="bullet-list">
+                            <li>False positives (unnecessary alerts)</li>
+                            <li>False negatives (missed anomalies)</li>
+                            <li>Performance on edge cases</li>
+                            <li>Computational efficiency</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Business Impact:</strong> Expected 60-75% reduction in unplanned downtime through early anomaly detection.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 28: Visualization Dashboard -->
+        <div class="slide" data-slide="28">
+            <h1>Results Visualization</h1>
+            <div class="content">
+                <h3>Understanding Detection Patterns</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Visualization Goals:</strong> Make detection results interpretable for non-technical stakeholders and enable quick identification of problematic periods.</p>
+                </div>
+
+                <h3>Key Visualizations</h3>
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>1. Time Series Plot</h3>
+                        <ul class="bullet-list">
+                            <li>Anomaly count per day/week</li>
+                            <li>Trend analysis over time</li>
+                            <li>Identify degradation patterns</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>2. Distribution Charts</h3>
+                        <ul class="bullet-list">
+                            <li>Anomaly score histogram</li>
+                            <li>OK vs NG ratio</li>
+                            <li>Feature importance plots</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>3. Cycle Comparison</h3>
+                        <ul class="bullet-list">
+                            <li>Healthy vs anomalous waveforms</li>
+                            <li>Feature value comparisons</li>
+                            <li>Side-by-side current patterns</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>4. Confusion Matrix</h3>
+                        <ul class="bullet-list">
+                            <li>True/False positives/negatives</li>
+                            <li>Model accuracy breakdown</li>
+                            <li>Error analysis</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Actionable Insights:</strong> Visualizations help maintenance teams prioritize which cycles/periods need immediate attention.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 29: Future Enhancements -->
+        <div class="slide" data-slide="29">
+            <h1>Future Enhancements &amp; Deployment</h1>
+            <div class="content">
+                <h3>Roadmap for Production Deployment</h3>
+
+                <div class="highlight-box">
+                    <p><strong>Current State:</strong> Offline batch processing with train/test validation</p>
+                    <p><strong>Future Goal:</strong> Real-time monitoring and continuous learning system</p>
+                </div>
+
+                <h3>Short-Term Enhancements (3-6 months)</h3>
+                <ul class="bullet-list">
+                    <li><strong>Real-Time Processing:</strong> Deploy model to monitor live motor current streams</li>
+                    <li><strong>Alert System:</strong> Automated notifications when anomalies detected</li>
+                    <li><strong>Dashboard:</strong> Web-based interface for monitoring and visualization</li>
+                    <li><strong>API Integration:</strong> Connect with existing maintenance management systems</li>
+                </ul>
+
+                <h3>Long-Term Enhancements (6-12 months)</h3>
+                <ul class="bullet-list">
+                    <li><strong>Continuous Learning:</strong> Model retraining with new data periodically</li>
+                    <li><strong>Multi-Machine Support:</strong> Extend to multiple lifting mechanisms</li>
+                    <li><strong>Root Cause Analysis:</strong> Link detected anomalies to specific failure modes</li>
+                    <li><strong>Predictive Maintenance:</strong> Estimate remaining useful life (RUL)</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Deployment Architecture:</strong> Edge computing on HP Z620 for low-latency processing, with cloud backup for historical analysis.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 30: Conclusion -->
+        <div class="slide" data-slide="30">
+            <h1>Conclusion &amp; Next Steps</h1>
+            <div class="content">
+                <h3>Journey Summary</h3>
+                
+                <div class="flow-diagram">
+                    <div class="flow-step">Problem Definition</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">Data Understanding</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">Methodology</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">Implementation</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">Deployment</div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Key Takeaways</h3>
+                    <ul class="bullet-list">
+                        <li>Motor current signatures reveal equipment health</li>
+                        <li>Clean training data is critical for accurate baselines</li>
+                        <li>Ensemble methods provide robust anomaly detection</li>
+                        <li>Cycle-level analysis enables actionable maintenance decisions</li>
+                    </ul>
+                </div>
+
+                <h3>Immediate Next Steps</h3>
+                <div class="two-column">
+                    <div class="column-box">
+                        <h3>Technical Team</h3>
+                        <ul class="bullet-list">
+                            <li>Review implementation guide</li>
+                            <li>Set up Python environment</li>
+                            <li>Run baseline model on test data</li>
+                            <li>Validate output CSV format</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h3>Business Team</h3>
+                        <ul class="bullet-list">
+                            <li>Define acceptable false positive rate</li>
+                            <li>Plan maintenance workflow integration</li>
+                            <li>Identify stakeholders for alerts</li>
+                            <li>Schedule pilot deployment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-left-color: #4caf50;">
+                    <h3 style="color: #2e7d32;">🎯 Success Criteria</h3>
+                    <p><strong>This project succeeds when anomalies are detected early, maintenance is scheduled proactively, and unplanned downtime is minimized.</strong></p>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px; font-size: 24px; font-weight: 600; color: var(--color-teal-600);">
+                    From Zero to Hero: You're Ready to Implement! 🚀
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" id="prevBtn">← Previous</button>
+            <div class="progress-bar">
+                <span id="slideCounter">Slide 1 of 30</span>
+            </div>
+            <button class="btn btn-primary" id="nextBtn">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 30;
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+
+        function updateSlide() {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Show current slide
+            const currentSlideElement = document.querySelector(`[data-slide="${currentSlide}"]`);
+            if (currentSlideElement) {
+                currentSlideElement.classList.add('active');
+            }
+
+            // Update counter
+            slideCounter.textContent = `Slide ${currentSlide} of ${totalSlides}`;
+
+            // Update button states
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+
+            // Scroll to top of slide
+            window.scrollTo(0, 0);
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>

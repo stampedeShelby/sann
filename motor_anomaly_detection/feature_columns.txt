@@ -1,0 +1,14 @@
+mean_current
+max_current
+min_current
+median_current
+std_current
+skewness
+kurtosis
+duration_sec
+row_count
+current_integral
+percent_time_at_zero
+percent_time_at_limit
+fft_energy
+peak_to_peak

@@ -1,0 +1,4 @@
+primary_key_col,mean_current,max_current,min_current,median_current,std_current,skewness,kurtosis,duration_sec,row_count,current_integral,percent_time_at_zero,percent_time_at_limit,fft_energy,peak_to_peak
+90001,15.2,19.8,11.2,15.0,1.8,0.52,3.12,35.5,20,532.1,0.42,0.01,1390,8.6
+90002,12.4,18.5,10.7,14.1,1.6,0.45,2.92,36.0,22,500.0,0.45,0.00,1441,7.8
+90003,18.3,22.1,14.1,18.0,1.2,0.30,4.11,34.7,19,638.2,0.41,0.01,1592,8.0

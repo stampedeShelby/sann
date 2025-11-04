@@ -1,0 +1,5 @@
+.idea/
+.venv/
+__pycache__/
+motor_anomaly_detection/train_data.csv
+motor_anomaly_detection/test_data.csv
